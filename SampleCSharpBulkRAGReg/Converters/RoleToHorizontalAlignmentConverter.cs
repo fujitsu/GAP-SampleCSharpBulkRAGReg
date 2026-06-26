@@ -5,7 +5,7 @@ using System.Windows.Data;
 
 namespace SampleCSharpBulkRAGReg.Converters
 {
-    internal class RoleToHorizontalAlignmentConverter : IValueConverter
+    public class RoleToHorizontalAlignmentConverter : IValueConverter
     {
         public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
         {
