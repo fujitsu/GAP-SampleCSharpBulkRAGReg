@@ -25,7 +25,7 @@ namespace SampleCSharpBulkRAGReg.Views
                 try
                 {
                     // 初期接続
-                    await App.MainVM.ConnectAsync();
+                    App.MainVM.OnMessaged("Disconnect");
                 }
                 catch (Exception ex)
                 {
@@ -43,6 +43,12 @@ namespace SampleCSharpBulkRAGReg.Views
                 {
                     switch (e.Message)
                     {
+                        case "Login":
+                            {
+                                await App.MainVM.ConnectAsync();
+                            }
+                            break;
+
                         case "Connect":
                             {
                                 await App.MainVM.ConnectAsync();
@@ -52,6 +58,9 @@ namespace SampleCSharpBulkRAGReg.Views
                         case "Disconnect":
                             {
                                 await App.MainVM.DisconnectAsync();
+
+                                // ログイン画面を表示
+                                this.ShowDialog(new LoginWindow(this) { Owner = this });
                             }
                             break;
 

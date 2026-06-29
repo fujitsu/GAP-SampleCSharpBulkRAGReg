@@ -35,7 +35,11 @@ namespace SampleCSharpBulkRAGReg.ViewModels
         public bool IsSettings
         {
             get { return this.Model.IsSettings; }
-            set { OnPropertyChanged(); }
+            set
+            {
+                OnMessaged("Disconnect");
+                OnPropertyChanged();
+            }
         }
 
         /// <summary>
